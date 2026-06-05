@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Internships</title>
+</head>
+<body>
+
+<h1>Available Internships</h1>
+
+<form method="GET">
+
+    <input
+        type="text"
+        name="q"
+        placeholder="Search internships">
+
+    <button type="submit">
+        Search
+    </button>
+
+</form>
+
+<hr>
+
+{% for internship in internships %}
+
+<div style="border:1px solid black; padding:10px; margin:10px;">
+
+    <h3>{{ internship.title }}</h3>
+
+    <p>{{ internship.category }}</p>
+
+    <p>{{ internship.location }}</p>
+
+    <a href="/internships/{{ internship.id }}/">
+        View Details
+    </a>
+
+    <br><br>
+
+    <a href="/applications/apply/{{ internship.id }}/">
+        Apply Now
+    </a>
+
+</div>
+
+{% empty %}
+
+<p>No internships found.</p>
+
+{% endfor %}
+
+</body>
+</html>

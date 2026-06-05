@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Company Dashboard</title>
+</head>
+<body>
+
+<h1>Company Dashboard</h1>
+
+<a href="/internships/create/">Post Internship</a>
+
+<h2>My Internships</h2>
+
+{% for internship in internships %}
+<div>
+    <h3>{{ internship.title }}</h3>
+
+    <a href="/internships/{{ internship.id }}/">
+        View
+    </a>
+</div>
+{% endfor %}
+
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Applications</title>
+</head>
+<body>
+
+<h1>My Applications</h1>
+
+{% for application in applications %}
+
+    <div style="border:1px solid black; padding:10px; margin:10px;">
+        <h3>{{ application.internship.title }}</h3>
+
+        <p>Status: {{ application.status }}</p>
+
+        <p>Applied On: {{ application.applied_at }}</p>
+    </div>
+
+{% empty %}
+
+    <p>No applications found.</p>
+
+{% endfor %}
+
+</body>
+</html>

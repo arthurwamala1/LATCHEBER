@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Apply</title>
+</head>
+<body>
+
+<h2>Apply for {{ internship.title }}</h2>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+
+    <button type="submit">
+        Submit Application
+    </button>
+</form>
+
+</body>
+</html>

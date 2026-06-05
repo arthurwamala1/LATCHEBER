@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Applicants</title>
+</head>
+<body>
+
+<h1>Applicants</h1>
+
+{% for application in applications %}
+
+<p>
+    {{ application.student.username }}
+</p>
+
+<p>
+    {{ application.status }}
+</p>
+
+<a href="/applications/approve/{{ application.id }}/">
+    Approve
+</a>
+
+<a href="/applications/reject/{{ application.id }}/">
+    Reject
+</a>
+
+<hr>
+
+{% endfor %}
+
+</body>
+</html>
