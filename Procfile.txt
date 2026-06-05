@@ -1,1 +1,7 @@
 web: gunicorn latcheber.wsgi
+services:
+  - type: web
+    name: latcheber
+    runtime: python
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "gunicorn latcheber.wsgi"
